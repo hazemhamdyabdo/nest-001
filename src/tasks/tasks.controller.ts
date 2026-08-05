@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { TasksService } from './tasks.service';
 import { Task } from './tasks.model';
 import { CreateTaskDto } from './dto/create-task.dto';
@@ -15,5 +15,10 @@ export class TasksController {
   @Post()
   create(@Body() taskDto: CreateTaskDto) {
     return this.tasksService.createTask(taskDto);
+  }
+
+  @Get('/:id')
+  show(@Param('id') id: string) {
+    return this.tasksService.getTask(id);
   }
 }
