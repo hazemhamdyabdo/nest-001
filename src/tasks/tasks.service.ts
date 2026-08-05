@@ -25,4 +25,14 @@ export class TasksService {
   getTask(taskId: string): Task | undefined {
     return this.tasks.find((task) => task.id === taskId);
   }
+
+  deleteTask(taskId: string) {
+    const isThereTask = this.tasks.some((task) => task.id === taskId);
+    if (isThereTask) {
+      this.tasks = this.tasks.filter((task) => task.id !== taskId);
+      return 'success';
+    } else {
+      return 'failed';
+    }
+  }
 }
