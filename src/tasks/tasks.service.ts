@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Task, TaskStatus } from './tasks.model';
 import { v7 as uuid } from 'uuid';
+import { CreateTaskDto } from './dto/create-task.dto';
 
 @Injectable()
 export class TasksService {
@@ -10,10 +11,7 @@ export class TasksService {
     return this.tasks;
   }
 
-  createTask({
-    title,
-    description,
-  }: Pick<Task, 'title' | 'description'>): Task {
+  createTask({ title, description }: CreateTaskDto): Task {
     const task = {
       id: uuid(),
       title,
