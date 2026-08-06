@@ -35,4 +35,10 @@ export class TasksService {
       return 'failed';
     }
   }
+
+  updateTask(taskId: string, status: TaskStatus): Task | undefined {
+    const task = this.getTask(taskId);
+    if (task) task.status = status;
+    return task;
+  }
 }
