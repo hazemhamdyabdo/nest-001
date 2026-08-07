@@ -3,10 +3,11 @@ import { TasksController } from './tasks.controller';
 import { TasksService } from './tasks.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { TaskRepository } from './tasks.repository';
+import { Task } from './tasks.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([TaskRepository])],
+  imports: [TypeOrmModule.forFeature([Task])],
+  providers: [TaskRepository, TasksService],
   controllers: [TasksController],
-  providers: [TasksService],
 })
 export class TasksModule {}
