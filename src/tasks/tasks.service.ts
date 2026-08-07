@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Task, TaskStatus } from './tasks.model';
 import { v7 as uuid } from 'uuid';
 import { CreateTaskDto } from './dto/create-task.dto';
@@ -23,17 +23,18 @@ export class TasksService {
   }
 
   getTask(taskId: string): Task | undefined {
-    return this.tasks.find((task) => task.id === taskId);
+    const found = this.tasks.find((task) => task.id === taskId);
+    if (!found) {
+      throw new NotFoundException();
+    }
+
+    return found;
   }
 
   deleteTask(taskId: string) {
-    const isThereTask = this.tasks.some((task) => task.id === taskId);
-    if (isThereTask) {
-      this.tasks = this.tasks.filter((task) => task.id !== taskId);
-      return 'success';
-    } else {
-      return 'failed';
-    }
+    const found = this.getTask(taskId);
+    this.tasks = this.tasks.filter((task) => task.id !== found?.id);
+    return 'success';
   }
 
   updateTask(taskId: string, status: TaskStatus): Task | undefined {
