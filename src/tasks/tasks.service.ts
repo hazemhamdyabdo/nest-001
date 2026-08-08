@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { Task } from './tasks.entity';
 import { TaskRepository } from './tasks.repository';
+import { TaskStatus } from './tasks.enum';
 
 @Injectable()
 export class TasksService {
@@ -21,21 +22,26 @@ export class TasksService {
   }
 
   async getTask(taskId: string): Promise<Task | null> {
-    const found = await this.tasksRepository.find(taskId);
-    if (!found) {
+    try {
+      const found = await this.tasksRepository.find(taskId);
+
+      return found;
+    } catch {
       throw new NotFoundException();
     }
-    return found;
   }
 
-  // deleteTask(taskId: string) {
-  //   const found = this.getTask(taskId);
-  //   this.tasks = this.tasks.filter((task) => task.id !== found?.id);
-  //   return 'success';
-  // }
-  // updateTask(taskId: string, status: TaskStatus): Task | undefined {
-  //   const task = this.getTask(taskId);
-  //   if (task) task.status = status;
-  //   return task;
-  // }
+  async deleteTask(taskId: string) {
+    const found = await this.getTask(taskId);
+    this.tasksRepository.delete(found!.id);
+    return 'success';
+  }
+
+  async updateTask(taskId: string, status: TaskStatus): Promise<Task> {
+    const found = await this.getTask(taskId);
+
+    const task = this.tasksRepository.updateStatus(found!.id, status);
+
+    return task;
+  }
 }
