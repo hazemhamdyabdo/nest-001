@@ -4,6 +4,7 @@ import { Injectable } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { TaskStatus } from './tasks.enum';
+import { TaskFilterDto } from './dto/task-filter.dto';
 
 @Injectable()
 export class TaskRepository {
@@ -12,8 +13,26 @@ export class TaskRepository {
     private readonly repository: Repository<Task>,
   ) {}
 
-  findAll() {
-    return this.repository.find();
+  async findAll(taskFilter: TaskFilterDto) {
+    const { search, status } = taskFilter;
+
+    const query = this.repository.createQueryBuilder('task');
+
+    if (status) {
+      query.andWhere('task.status = :status', { status });
+    }
+
+    if (search) {
+      query.andWhere(
+        'task.title LIKE :search OR task.description LIKE :search',
+        {
+          search: `%${search}%`,
+        },
+      );
+    }
+
+    const tasks = await query.getMany();
+    return tasks;
   }
 
   find(id: string) {

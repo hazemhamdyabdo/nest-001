@@ -6,19 +6,21 @@ import {
   Param,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { TasksService } from './tasks.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskStatusDto } from './dto/update-task-status.dto';
 import { Task } from './tasks.entity';
+import { TaskFilterDto } from './dto/task-filter.dto';
 
 @Controller('/api/tasks')
 export class TasksController {
   constructor(private tasksService: TasksService) {}
 
   @Get()
-  index(): Promise<Task[]> {
-    return this.tasksService.getAllTasks();
+  index(@Query() tasksFilter: TaskFilterDto): Promise<Task[]> {
+    return this.tasksService.getAllTasks(tasksFilter);
   }
 
   @Post()

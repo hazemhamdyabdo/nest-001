@@ -3,13 +3,14 @@ import { CreateTaskDto } from './dto/create-task.dto';
 import { Task } from './tasks.entity';
 import { TaskRepository } from './tasks.repository';
 import { TaskStatus } from './tasks.enum';
+import { TaskFilterDto } from './dto/task-filter.dto';
 
 @Injectable()
 export class TasksService {
   constructor(private tasksRepository: TaskRepository) {}
 
-  async getAllTasks(): Promise<Task[]> {
-    const tasks = await this.tasksRepository.findAll();
+  async getAllTasks(taskFilter: TaskFilterDto): Promise<Task[]> {
+    const tasks = await this.tasksRepository.findAll(taskFilter);
 
     return tasks;
   }
