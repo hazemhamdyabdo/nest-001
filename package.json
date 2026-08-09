@@ -17,6 +17,7 @@
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
     "infra:logs": "docker compose logs -f",
+    "infra:logs-backend": "docker compose logs -f backend",
     "infra:restart": "docker compose restart",
     "infra:clean": "docker compose down -v",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
